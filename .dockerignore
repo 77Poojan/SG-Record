@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+.git
+.ruff_cache
+.venv
+venv
+__pycache__
+*.py[cod]

@@ -1,0 +1,49 @@
+/venv
+
+# Ignore Django-specific files
+*.pyc
+*.pyo
+*.pyd
+__pycache__
+
+# Ignore development-specific files
+.env
+*.sqlite3
+*.db
+*.log
+*.bak
+*.swp
+
+# Ignore static files (generated during development or collected during deployment)
+/static/
+/media/
+
+# Ignore environment-specific settings
+*.env
+
+# Ignore sensitive data and secrets (e.g., API keys, passwords)
+*.secret_key
+
+# Ignore temporary files and build artifacts
+*.bak
+*.tmp
+*.pyc
+*.pyo
+*.pyd
+*.swp
+*.o
+*.~*
+build/
+dist/
+
+# Ignore package managers' files
+pip-log.txt
+pip-delete-this-directory.txt
+
+
+# Ignore IDE-specific files (optional, based on your preferred IDE)
+.vscode/
+.idea/
+*.sublime-*
+
+.DS_Store

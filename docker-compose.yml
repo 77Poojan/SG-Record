@@ -1,0 +1,77 @@
+services:
+  sg_backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: >
+      sh -c "python manage.py wait_for_db &&
+             python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:9000"
+    volumes:
+      - .:/sg_backend
+    ports:
+      - "9000:9000"
+    depends_on:
+      psql_db:
+        condition: service_healthy
+    restart: always
+    env_file:
+      - ./.env
+    environment:
+      DATABASE_HOST: psql_db
+      DATABASE_PORT: 5432
+    networks:
+      - sg_net
+
+  psql_db:
+    image: postgres:19
+    volumes:
+      - psql_db:/var/lib/postgresql
+    environment:
+      POSTGRES_DB: ${DATABASE_NAME:?DATABASE_NAME must be set}
+      POSTGRES_USER: ${DATABASE_USER:?DATABASE_USER must be set}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?DATABASE_PASSWORD must be set}
+    ports:
+      - "127.0.0.1:5435:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    networks:
+      - sg_net
+
+  sg_redis:
+    image: redis:alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - sg_net
+
+  sg_celery:
+    restart: always
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: celery -A sg_record worker -l INFO
+    volumes:
+      - .:/sg_backend
+    env_file:
+      - ./.env
+    depends_on:
+      psql_db:
+        condition: service_healthy
+      sg_redis:
+        condition: service_healthy
+    networks:
+      - sg_net
+
+volumes:
+  psql_db:
+
+networks:
+  sg_net:
+    driver: bridge
