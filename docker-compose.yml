@@ -1,5 +1,5 @@
 services:
-  sg_backend:
+  backend:
     build:
       context: .
       dockerfile: Dockerfile
@@ -41,7 +41,7 @@ services:
     networks:
       - sg_net
 
-  sg_redis:
+  redis:
     image: redis:alpine
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -51,7 +51,7 @@ services:
     networks:
       - sg_net
 
-  sg_celery:
+  celery:
     restart: always
     build:
       context: .
@@ -64,7 +64,7 @@ services:
     depends_on:
       psql_db:
         condition: service_healthy
-      sg_redis:
+      redis:
         condition: service_healthy
     networks:
       - sg_net

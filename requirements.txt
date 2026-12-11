@@ -8,6 +8,10 @@ djangorestframework-simplejwt==5.3.1
 drf-yasg==1.21.7
 psycopg2-binary==2.9.9
 pytz==2022.1
-redis==4.3.3
+redis==6.1.0
+setuptools<82
 stripe==5.4.0
 twilio==9.4.0
+factory-boy==3.3.3
+pytest==8.3.5
+pytest-django==4.9.0
