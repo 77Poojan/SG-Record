@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'sg_app',
+    'song',
     'core',
     'rest_framework',
     'rest_framework_simplejwt',

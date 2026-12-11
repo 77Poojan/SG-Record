@@ -1,7 +1,6 @@
 import secrets, stripe
 
 from django.conf import settings
-from django.db.models import Q
 from django.utils import timezone
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework import generics, status
@@ -17,11 +16,9 @@ from core.permissions import (
 )
 from core.send_emails import send_email_view
 
-from .models import OTPUser, Role, Song, User
-from .pagination import DetailPagination
+from .models import OTPUser, Role, User
 from .serializers.payment_serializers import PaymentIntentSerializer
 from .serializers.role_serializers import RoleCreateSerializer, RoleListSerializer
-from .serializers.song_serializers import SongListSerializer
 from .serializers.user_serializers import (
     ArtistUserListSerializer,
     ChangePasswordSerializer,
@@ -34,6 +31,7 @@ from .serializers.user_serializers import (
     UserUpdateSerializer,
 )
 from .tasks.user_password_token_reset import reset_user_password_token_fields
+from song.views import ArtistSongList
 
 stripe.api_key = settings.STRIPE_SECRET_KEY
 
@@ -262,54 +260,6 @@ class ArtistUserList(generics.ListAPIView):
         }
 
         return Response(customized_data, status=status.HTTP_200_OK)
-
-
-class ArtistSongList(generics.ListAPIView):
-    """List an artist's songs with optional rating and pagination filters."""
-
-    permission_classes = (IsLoggedInUserOrAdminOrCreatedBy,)
-    serializer_class = SongListSerializer
-    queryset = Song.objects.all()
-    pagination_class = DetailPagination
-
-    def process_data(self, request, serializer):
-        """Validate song-list filters and return a paginated result."""
-        serializer.is_valid(raise_exception=True)
-        artist = serializer.validated_data.get("artist")
-        song_rating = serializer.validated_data.get("song_rating")
-        filters = Q(created_by=artist)
-
-        if song_rating is not None:
-            filters &= Q(song_rating=song_rating)
-
-        limit = serializer.validated_data.get("limit")
-        offset = serializer.validated_data.get("offset", 0)
-        if limit is None or limit <= 0:
-            limit = self.pagination_class.default_limit
-        limit = min(limit, self.pagination_class.max_limit)
-
-        result = Song.objects.filter(filters).values().order_by("-created_at")
-        if offset < 0:
-            paginate_result = result
-        else:
-            paginate_result = result[offset : limit + offset]
-
-        result_serializer = SongListSerializer(data=list(paginate_result), many=True)
-        result_serializer.is_valid(raise_exception=True)
-        return Response(
-            {"total_count": result.count(), "data": result_serializer.data},
-            status=status.HTTP_200_OK,
-        )
-
-    def post(self, request):
-        """Filter songs using values supplied in the request body."""
-        serializer = SongListSerializer(data=request.data)
-        return self.process_data(request, serializer)
-
-    def get(self, request):
-        """Filter songs using query parameters."""
-        serializer = self.serializer_class(data=request.query_params)
-        return self.process_data(request, serializer)
 
 
 class CreatePaymentIntentView(APIView):

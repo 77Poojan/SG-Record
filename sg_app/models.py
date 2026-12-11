@@ -153,58 +153,6 @@ def set_superuser_extra_fields(sender, instance, created, **kwargs):
         instance.save()
 
 
-class Artist(models.Model):
-    name = models.CharField(null=False, blank=False, max_length=50)
-    artist_rating = models.DecimalField(
-        max_digits=9,
-        default=0,
-        decimal_places=1,
-    )
-
-    def __str__(self):
-        return self.name
-
-
-class Song(models.Model):
-    title = models.CharField(max_length=255, null=False, blank=False)
-    artist = models.ForeignKey(
-        Artist, on_delete=models.CASCADE, related_name="creator", null=True, blank=True
-    )
-
-    song_file = models.FileField()
-    song_rating = models.DecimalField(
-        max_digits=9,
-        default=0,
-        decimal_places=1,
-    )
-    song_verified = models.BooleanField(default=False)
-
-    created_at = models.DateField(auto_now_add=True)
-    updated_at = models.DateField(auto_now=True)
-
-    created_by = models.ForeignKey(
-        User,
-        on_delete=models.CASCADE,
-        related_name="added_by",
-    )
-
-    class Meta:
-        unique_together = (
-            "id",
-            "title",
-        )
-
-        default_permissions = ()
-        permissions = (
-            ("access_song", "Can list and get song"),
-            ("modify_song", "Can create, update and delete song"),
-        )
-        ordering = ("-created_at",)
-
-    def __str__(self):
-        return self.title
-
-
 class OTPUser(AbstractUser):
     email = models.EmailField(max_length=25, null=False, blank=False, unique=True)
     email_verified = models.BooleanField(default=False)
