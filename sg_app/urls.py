@@ -46,7 +46,7 @@ urlpatterns = [
         "user/reset-password/", views.PasswordResetView.as_view(), name="reset-password"
     ),
     path("user/artist-list/", views.ArtistUserList.as_view(), name="artist-list"),
-    path("song/song-list/", views.ArtistSongList.as_view(), name="artist-song-list"),
+    path("", include("song.urls")),
     path(
         "create-payment-intent/",
         views.CreatePaymentIntentView.as_view(),
