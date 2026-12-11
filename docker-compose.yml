@@ -69,6 +69,21 @@ services:
     networks:
       - sg_net
 
+  celery-beat:
+    restart: always
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: celery -A sg_record beat -l INFO
+    volumes:
+      - .:/sg_backend
+    env_file:
+      - ./.env
+    depends_on:
+      - celery
+    networks:
+      - sg_net
+
 volumes:
   psql_db:
 
