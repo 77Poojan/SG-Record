@@ -1,4 +1,4 @@
-FROM python:3.8
+FROM python:3.12-slim
 ENV PYTHONUNBUFFERED 1
 
 RUN rm -rf /var/lib/apt/lists/*

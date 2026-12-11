@@ -5,7 +5,7 @@ A Simple Spotify Architecture with Django REST API backed by PostgreSQL, Redis, 
 ## Requirements
 
 - Docker Engine and the Docker Compose plugin
-- Python 3.8 for running tests locally
+- Python 3.12 for running tests locally
 
 ## Configure environment
 
