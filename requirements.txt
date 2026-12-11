@@ -9,7 +9,7 @@ drf-yasg==1.21.7
 psycopg2-binary==2.9.9
 pytz==2022.1
 redis==6.1.0
-setuptools<82
+setuptools<81
 stripe==5.4.0
 twilio==9.4.0
 factory-boy==3.3.3
