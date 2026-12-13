@@ -116,18 +116,18 @@ Run the full suite:
 python -m pytest
 ```
 
-Run only the `sg_app` tests:
+Run only the `user` tests:
 
 ```sh
-python -m pytest tests/sg_app/
+python -m pytest tests/user/
 ```
 
 Run an individual test module:
 
 ```sh
-python -m pytest tests/sg_app/test_api_urls.py
-python -m pytest tests/sg_app/test_factories.py
-python -m pytest tests/sg_app/test_wait_for_db.py
+python -m pytest tests/user/test_api_urls.py
+python -m pytest tests/user/test_factories.py
+python -m pytest tests/user/test_wait_for_db.py
 ```
 
 Useful pytest options:

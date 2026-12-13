@@ -1,6 +1,6 @@
 from rest_framework import permissions
 
-from sg_app.models import (
+from user.models import (
     UserTypeChoices,
 )
 

@@ -1,10 +1,9 @@
 from celery import shared_task
 
-from sg_app.models import User
-
 
 @shared_task(name="user_activation_task")
 def activate_user(user_id):
+    from user.models import User
     activate_user = User.objects.get(id=user_id)
     activate_user.is_active = True
     activate_user.total_failed_login_attempts = 0

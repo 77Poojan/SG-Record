@@ -30,7 +30,6 @@ from user.serializers.user_serializers import (
     UserUpdateSerializer,
 )
 from user.tasks.user_password_token_reset import reset_user_password_token_fields
-from song.views import ArtistSongList
 
 
 class UserRegisterView(generics.CreateAPIView):

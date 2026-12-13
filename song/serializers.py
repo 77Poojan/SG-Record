@@ -2,8 +2,8 @@
 
 from rest_framework import serializers
 
-from sg_app.models import User, UserTypeChoices
-from sg_app.serializers.user_serializers import ArtistUserListSerializer
+from user.models import User, UserTypeChoices
+from user.serializers.user_serializers import ArtistUserListSerializer
 
 from .models import Song
 

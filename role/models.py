@@ -5,6 +5,13 @@ from django.db import models
 from core.models import TimeStampModel
 
 
+class DefaultRoleNames(models.TextChoices):
+    """Names reserved for application roles."""
+
+    SG_ADMIN = "SG_ADMIN", "SG_ADMIN"
+    SG_ARTIST = "SG_ARTIST", "SG_ARTIST"
+    
+
 class Role(TimeStampModel):
     """Application role and its assigned permissions."""
 

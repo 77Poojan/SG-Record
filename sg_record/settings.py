@@ -43,9 +43,14 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'sg_app',
+    
+    #models
+    'user',
+    'role',
     'song',
     'core',
+    
+    #packages
     'rest_framework',
     'rest_framework_simplejwt',
     'rest_framework_simplejwt.token_blacklist',
@@ -153,7 +158,7 @@ OAUTH2_PROVIDER = {
     'ACCESS_TOKEN_EXPIRE_SECONDS': 36000,
 }
 
-AUTH_USER_MODEL = 'sg_app.User'
+AUTH_USER_MODEL = 'user.User'
 
 AUTHENTICATION_BACKENDS = (
     'oauth2_provider.backends.OAuth2Backend',
@@ -209,9 +214,9 @@ SIMPLE_JWT = {
 
     'JTI_CLAIM': 'jti',
 
-    'TOKEN_OBTAIN_SERIALIZER': 'sg_app.serializers.user_serializers.CustomJWTUserAuthSerializer',
+    'TOKEN_OBTAIN_SERIALIZER': 'user.serializers.user_serializers.CustomJWTUserAuthSerializer',
     'TOKEN_REFRESH_SERIALIZER': 'rest_framework_simplejwt.serializers.TokenRefreshSerializer',
-    'TOKEN_VERIFY_SERIALIZER': 'sg_app.serializers.user_serializers.CustomTokenVerifySerializer',
+    'TOKEN_VERIFY_SERIALIZER': 'user.serializers.user_serializers.CustomTokenVerifySerializer',
     'TOKEN_BLACKLIST_SERIALIZER': 'rest_framework_simplejwt.serializers.TokenBlacklistSerializer',
 }
 
@@ -268,3 +273,4 @@ MEDIA_ROOT = os.path.join(BASE_DIR, "media")
 # settings.py
 STRIPE_PUBLISHABLE_KEY = os.environ.get("STRIPE_PUBLISHABLE_KEY")
 STRIPE_SECRET_KEY = os.environ.get("STRIPE_SECRET_KEY")
+RELEASE_OTP_TIME_SECOND = os.environ.get("RELEASE_OTP_TIME_SECOND", 120)

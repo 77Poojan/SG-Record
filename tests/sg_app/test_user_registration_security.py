@@ -1,7 +1,7 @@
 import pytest
 
-from sg_app.models import UserTypeChoices
-from sg_app.serializers.user_serializers import UserCreateSerializer
+from user.models import UserTypeChoices
+from user.serializers.user_serializers import UserCreateSerializer
 
 
 def test_public_registration_exposes_only_basic_user_fields():

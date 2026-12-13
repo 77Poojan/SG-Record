@@ -8,7 +8,7 @@ from rest_framework_simplejwt.views import (
     TokenVerifyView,
 )
 
-from sg_app import views
+from user import views
 
 
 @pytest.mark.parametrize(

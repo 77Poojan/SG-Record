@@ -14,7 +14,7 @@ class Artist(models.Model):
     )
 
     class Meta:
-        db_table = "sg_app_artist"
+        db_table = "user_artist"
 
     def __str__(self):
         return self.name
@@ -41,13 +41,13 @@ class Song(models.Model):
     created_at = models.DateField(auto_now_add=True)
     updated_at = models.DateField(auto_now=True)
     created_by = models.ForeignKey(
-        "sg_app.User",
+        "user.User",
         on_delete=models.CASCADE,
         related_name="added_by",
     )
 
     class Meta:
-        db_table = "sg_app_song"
+        db_table = "user_song"
         unique_together = (
             "id",
             "title",

@@ -13,11 +13,11 @@ def test_wait_for_db_retries_until_connection_succeeds(monkeypatch):
     output = StringIO()
 
     monkeypatch.setattr(
-        "sg_app.management.commands.wait_for_db.connections",
+        "user.management.commands.wait_for_db.connections",
         {"default": connection},
     )
     monkeypatch.setattr(
-        "sg_app.management.commands.wait_for_db.time.sleep",
+        "user.management.commands.wait_for_db.time.sleep",
         sleep,
     )
 

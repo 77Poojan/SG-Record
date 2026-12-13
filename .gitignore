@@ -47,3 +47,4 @@ pip-delete-this-directory.txt
 *.sublime-*
 
 .DS_Store
+.claude/

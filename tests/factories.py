@@ -1,7 +1,7 @@
 import factory
 from factory.django import DjangoModelFactory
 
-from sg_app.models import User, UserTypeChoices
+from user.models import User, UserTypeChoices
 
 
 class UserFactory(DjangoModelFactory):

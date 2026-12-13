@@ -2,6 +2,7 @@
 
 import pytz
 from datetime import datetime, timedelta
+from sg_record import settings
 
 from django.contrib.auth import authenticate
 from django.contrib.auth import password_validation as validators
@@ -19,10 +20,11 @@ if api_settings.BLACKLIST_AFTER_ROTATION:
     from rest_framework_simplejwt.token_blacklist.models import BlacklistedToken
 
 
-from user.models import DefaultRoleNames, Role, User, UserTypeChoices
-from role.serializers.role_serializers import RoleListSerializer
+from user.models import User, UserTypeChoices
 from user.tasks.user_activation_after_failed_attempts import activate_user
-from sg_record import settings
+
+from role.models import Role, DefaultRoleNames
+from role.serializers.role_serializers import RoleListSerializer
 
 
 class CustomJWTUserAuthSerializer(TokenObtainPairSerializer):
