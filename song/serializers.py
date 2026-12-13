@@ -1,49 +1,95 @@
-"""Serializers for song listing APIs."""
+"""Serializers for artist song and album APIs."""
 
 from rest_framework import serializers
 
-from user.models import User, UserTypeChoices
-from user.serializers.user_serializers import ArtistUserListSerializer
-
-from .models import Song
+from .models import Album, AudioRendition, Song
+from .services import validate_audio_upload
 
 
-class CustomFileField(serializers.FileField):
-    """Convert empty file values to null before file-field validation."""
+class AudioRenditionSerializer(serializers.ModelSerializer):
+    url = serializers.SerializerMethodField()
 
-    def to_internal_value(self, data):
-        if data == "":
+    class Meta:
+        model = AudioRendition
+        fields = ("uuid", "quality", "format", "size_bytes", "url")
+
+    def get_url(self, obj):
+        request = self.context.get("request")
+        if not obj.file:
             return None
-        return super().to_internal_value(data)
+        url = obj.file.url
+        return request.build_absolute_uri(url) if request else url
 
 
-class SongListSerializer(serializers.Serializer):
-    """Validate filters and serialize song-list results."""
-
-    title = serializers.CharField(required=False)
-    song_file = serializers.CharField(required=False)
-    song_rating = serializers.DecimalField(
-        decimal_places=2,
-        max_digits=9,
-        required=False,
-    )
-    created_by_id = serializers.PrimaryKeyRelatedField(
-        queryset=User.objects.filter(user_type=UserTypeChoices.ARTIST),
-        required=False,
-    )
-    artist = serializers.PrimaryKeyRelatedField(
-        queryset=User.objects.filter(user_type=UserTypeChoices.ARTIST),
-        required=False,
-    )
-    limit = serializers.IntegerField(required=False)
-    offset = serializers.IntegerField(min_value=0, required=False)
-    user_detail = serializers.SerializerMethodField()
+class SongSerializer(serializers.ModelSerializer):
+    renditions = AudioRenditionSerializer(many=True, read_only=True)
 
     class Meta:
         model = Song
-        fields = "__all__"
+        fields = (
+            "uuid",
+            "title",
+            "genre",
+            "album",
+            "is_published",
+            "published_at",
+            "processing_status",
+            "processing_error",
+            "processing_attempts",
+            "processing_started_at",
+            "processing_finished_at",
+            "duration_seconds",
+            "play_count",
+            "song_rating",
+            "song_verified",
+            "renditions",
+            "created_at",
+            "updated_at",
+        )
+        read_only_fields = (
+            "uuid",
+            "is_published",
+            "published_at",
+            "processing_status",
+            "processing_error",
+            "processing_attempts",
+            "processing_started_at",
+            "processing_finished_at",
+            "duration_seconds",
+            "play_count",
+            "song_verified",
+            "renditions",
+            "created_at",
+            "updated_at",
+        )
 
-    def get_user_detail(self, obj):
-        """Return the public artist details for a song's creator."""
-        if obj.get("created_by_id"):
-            return ArtistUserListSerializer(obj.get("created_by_id")).data
+    def validate_album(self, album):
+        if album is not None and album.artist_id != self.context["request"].user.id:
+            raise serializers.ValidationError("Album does not belong to this artist.")
+        return album
+
+
+class AudioUploadSerializer(serializers.Serializer):
+    file = serializers.FileField()
+
+    def validate_file(self, uploaded_file):
+        validate_audio_upload(uploaded_file)
+        return uploaded_file
+
+
+class AlbumSerializer(serializers.ModelSerializer):
+    song_count = serializers.IntegerField(source="songs.count", read_only=True)
+
+    class Meta:
+        model = Album
+        fields = (
+            "uuid",
+            "title",
+            "description",
+            "release_date",
+            "cover_image",
+            "song_count",
+            "created_at",
+            "updated_at",
+        )
+        read_only_fields = ("uuid", "song_count", "created_at", "updated_at")

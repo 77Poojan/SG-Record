@@ -1,0 +1,10 @@
+[tool.ruff]
+target-version = "py39"
+line-length = 88
+exclude = ["**/migrations/*"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["E501"]

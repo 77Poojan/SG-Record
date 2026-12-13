@@ -95,7 +95,7 @@ class User(AbstractUser, TimeStampModel):
 
 
 @receiver(post_save, sender=User)
-def set_superuser_extra_fields(_sender, instance, created, **_kwargs):
+def set_superuser_extra_fields(sender, instance, created, **kwargs):
     """Configure permissions and profile fields for a new superuser."""
     if created and instance.is_superuser:
         instance.user_type = "ADMIN"
@@ -110,7 +110,7 @@ def set_superuser_extra_fields(_sender, instance, created, **_kwargs):
 
 
 @receiver(post_save, sender=User)
-def add_otp(_sender, instance, created, **_kwargs):
+def add_otp(sender, instance, created, **kwargs):
     """Create and dispatch an OTP for newly created OTP registrations."""
     if created and instance.phone_number:
         instance.otp = generate_unique_otp()
@@ -133,4 +133,3 @@ def send_otp(otp, email):
     message = f"Your OTP is: {otp}"
     from_email = settings.DEFAULT_FROM_EMAIL
     send_mail(subject, message, from_email, [email])
-    

@@ -1,8 +1,17 @@
-from django.urls import path
+from django.urls import include, path
+from rest_framework.routers import DefaultRouter
 
-from .views import ArtistSongList
+from .views import ArtistAlbumViewSet, ArtistDashboardView, ArtistSongViewSet
 
+router = DefaultRouter()
+router.register("songs", ArtistSongViewSet, basename="artist-song")
+router.register("albums", ArtistAlbumViewSet, basename="artist-album")
 
 urlpatterns = [
-    path("song/song-list/", ArtistSongList.as_view(), name="artist-song-list"),
+    path("api/v1/artist/", include(router.urls)),
+    path(
+        "api/v1/artist/dashboard/",
+        ArtistDashboardView.as_view(),
+        name="artist-dashboard",
+    ),
 ]

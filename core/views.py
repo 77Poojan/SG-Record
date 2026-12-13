@@ -20,10 +20,7 @@ from oauth2_provider.models import get_access_token_model
 from oauth2_provider.models import Application
 from oauth2_provider.generators import generate_client_id, generate_client_secret
 
-from user.models import (
-    User,
-    UserTypeChoices,
-)
+from user.models import UserTypeChoices
 
 from core.serializers.oauth2_serializers import (
     SGApplicationCreateSerializer,

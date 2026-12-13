@@ -44,6 +44,12 @@ optional unless your local configuration uses the associated feature:
 | `MAX_NUMBER_OF_FAILED_LOGIN_ATTEMPTS` | Failed-login threshold |
 | `STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY` | Stripe integration |
 | `DEFAULT_FROM_EMAIL` | Sender address for outgoing email |
+| `ARTIST_AUDIO_UPLOAD_MAX_BYTES` | Maximum original audio upload size |
+| `USE_S3_STORAGE` | Enable S3-compatible object storage |
+| `AWS_STORAGE_BUCKET_NAME`, `AWS_S3_REGION_NAME` | S3 bucket settings |
+| `AWS_S3_ENDPOINT_URL` | DigitalOcean Spaces or other S3 endpoint |
+| `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` | S3 credentials |
+| `AUDIO_CDN_URL` | Optional CDN origin for audio delivery |
 
 Store secret values in `.env` or a secret manager, not in source control.
 
@@ -91,6 +97,9 @@ With Django `DEBUG` enabled, these local endpoints provide API documentation:
 
 The schema is generated from API views, serializers, and endpoint docstrings.
 These routes are disabled when `DEBUG` is false.
+
+Artist song, album, upload, processing, publishing, and dashboard details are
+documented in [docs/artist-song-api.md](docs/artist-song-api.md).
 
 ## Run tests with pytest
 
@@ -141,6 +150,13 @@ Tests live under `tests/`. `tests/factories.py` defines Factory Boy factories
 that are exposed as pytest fixtures. The current suite covers API route
 resolution, Swagger and ReDoc endpoints, user factory defaults, and database
 connection retry behavior; it does not require a live database.
+
+Run the lint checks for the artist song feature and its tests:
+
+```sh
+python -m ruff check song tests/sg_app/test_artist_song_api.py
+python -m ruff format --check song tests/sg_app/test_artist_song_api.py
+```
 
 ## Development and production
 

@@ -98,7 +98,10 @@ WSGI_APPLICATION = 'sg_record.wsgi.application'
 
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.postgresql_psycopg2',
+        'ENGINE': os.environ.get(
+            'DATABASE_ENGINE',
+            'django.db.backends.postgresql_psycopg2',
+        ),
         'NAME': os.environ.get('DATABASE_NAME', 'record_db'),
         'USER': os.environ.get('DATABASE_USER', 'record_user'),
         'PASSWORD': os.environ.get('DATABASE_PASSWORD', 'record_1234'),
@@ -268,6 +271,23 @@ STATIC_URL = "/static/"
 STATIC_ROOT = os.path.join(BASE_DIR, "static")
 MEDIA_URL = "/media/"
 MEDIA_ROOT = os.path.join(BASE_DIR, "media")
+
+# Artist audio upload and processing
+ARTIST_AUDIO_UPLOAD_MAX_BYTES = int(
+    os.environ.get("ARTIST_AUDIO_UPLOAD_MAX_BYTES", 100 * 1024 * 1024)
+)
+AUDIO_CDN_URL = os.environ.get("AUDIO_CDN_URL", "")
+
+if os.environ.get("USE_S3_STORAGE", "false").lower() == "true":
+    INSTALLED_APPS += ["storages"]
+    DEFAULT_FILE_STORAGE = "storages.backends.s3boto3.S3Boto3Storage"
+    AWS_STORAGE_BUCKET_NAME = os.environ["AWS_STORAGE_BUCKET_NAME"]
+    AWS_S3_REGION_NAME = os.environ.get("AWS_S3_REGION_NAME", "")
+    AWS_S3_ENDPOINT_URL = os.environ.get("AWS_S3_ENDPOINT_URL") or None
+    AWS_ACCESS_KEY_ID = os.environ.get("AWS_ACCESS_KEY_ID")
+    AWS_SECRET_ACCESS_KEY = os.environ.get("AWS_SECRET_ACCESS_KEY")
+    AWS_DEFAULT_ACL = None
+    AWS_QUERYSTRING_AUTH = True
 
 
 # settings.py
