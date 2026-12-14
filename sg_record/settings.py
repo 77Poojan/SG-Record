@@ -59,6 +59,7 @@ INSTALLED_APPS = [
     'django_filters',
     'corsheaders',
     'twilio',
+    'django_celery_beat',
 ]
 
 MIDDLEWARE = [

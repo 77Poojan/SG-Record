@@ -49,7 +49,9 @@ services:
       timeout: 3s
       retries: 5
     networks:
-      - sg_net
+      sg_net:
+        aliases:
+          - sg_redis
 
   celery:
     restart: always
