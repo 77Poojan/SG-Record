@@ -1,6 +1,6 @@
 # SG Record Backend
 
-A Simple Spotify Architecture with Django REST API backed by PostgreSQL, Redis, and Celery. The Docker Compose configuration is for local development.
+A Simple Spotify Architecture with Django REST API backed by PostgreSQL, Redis, Celery, and Sentry error monitoring. The Docker Compose configuration is for local development.
 
 ## Requirements
 
@@ -44,6 +44,8 @@ optional unless your local configuration uses the associated feature:
 | `MAX_NUMBER_OF_FAILED_LOGIN_ATTEMPTS` | Failed-login threshold |
 | `STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY` | Stripe integration |
 | `DEFAULT_FROM_EMAIL` | Sender address for outgoing email |
+| `SENTRY_DSN` | Enable Sentry error reporting for Django, Celery, and `ERROR`-level logs |
+| `SENTRY_ENVIRONMENT`, `SENTRY_RELEASE` | Optional Sentry environment and release labels |
 | `ARTIST_AUDIO_UPLOAD_MAX_BYTES` | Maximum original audio upload size |
 | `USE_S3_STORAGE` | Enable S3-compatible object storage |
 | `AWS_STORAGE_BUCKET_NAME`, `AWS_S3_REGION_NAME` | S3 bucket settings |
@@ -52,6 +54,7 @@ optional unless your local configuration uses the associated feature:
 | `AUDIO_CDN_URL` | Optional CDN origin for audio delivery |
 
 Store secret values in `.env` or a secret manager, not in source control.
+Sentry reporting is disabled when `SENTRY_DSN` is unset.
 
 ## Start the application
 
